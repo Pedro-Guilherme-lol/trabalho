@@ -1,0 +1,11 @@
+
+apiVersion: 1
+providers:
+  - name: 'UFRN'
+    orgId: 1
+    folder: 'Qualidade do Ar'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,62 @@
+{
+  "id": null,
+  "uid": "ufrn-air",
+  "title": "Qualidade do Ar - UFRN",
+  "tags": [
+    "UFRN",
+    "IoT",
+    "qualidade-do-ar"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Painel em preparação",
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_CrateDB}"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT 1 AS aguardando_configuracao",
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "title": "Como interpretar",
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Este dashboard é uma prova de conceito. Os valores são sintéticos. Configure as consultas SQL após confirmar o nome das tabelas e colunas criadas pelo QuantumLeap na versão em execução."
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "links": []
+}

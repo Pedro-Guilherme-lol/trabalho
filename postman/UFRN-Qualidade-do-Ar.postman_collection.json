@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "UFRN - Qualidade do Ar (NGSI-LD)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "orion_url",
+      "value": "http://localhost:1026"
+    },
+    {
+      "key": "entity_id",
+      "value": "urn:ngsi-ld:AirQualityObserved:UFRN:Central:Sensor01"
+    }
+  ],
+  "item": [
+    {
+      "name": "Verificar Orion-LD",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{orion_url}}/version"
+      }
+    },
+    {
+      "name": "Listar medições de qualidade do ar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/ld+json"
+          }
+        ],
+        "url": "{{orion_url}}/ngsi-ld/v1/entities?type=AirQualityObserved"
+      }
+    },
+    {
+      "name": "Consultar sensor específico",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/ld+json"
+          }
+        ],
+        "url": "{{orion_url}}/ngsi-ld/v1/entities/{{entity_id}}"
+      }
+    },
+    {
+      "name": "Criar medição (exemplo NGSI-LD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/ld+json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"urn:ngsi-ld:AirQualityObserved:UFRN:Central:SensorPostman\",\n  \"type\": \"AirQualityObserved\",\n  \"@context\": \"https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld\",\n  \"pm25\": {\n    \"type\": \"Property\",\n    \"value\": 18.4\n  },\n  \"pm10\": {\n    \"type\": \"Property\",\n    \"value\": 31.2\n  }\n}"
+        },
+        "url": "{{orion_url}}/ngsi-ld/v1/entities"
+      }
+    }
+  ]
+}

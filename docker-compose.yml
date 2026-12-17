@@ -1,0 +1,114 @@
+
+services:
+  mongo:
+    image: mongo:4.4
+    container_name: ufrn-mongo
+    command: ["--nojournal"]
+    volumes:
+    - mongo-data-44:/data/db
+    networks: [ufrn-net]
+    restart: unless-stopped
+
+  orion:
+    image: quay.io/fiware/orion-ld:1.13.0
+    container_name: ufrn-orion
+    depends_on:
+      - mongo
+    command:
+      - "-dbhost"
+      - "mongo"
+      - "-logLevel"
+      - "INFO"
+    ports:
+      - "1027:1026"
+    networks:
+      - ufrn-net
+    restart: unless-stopped
+
+  crate:
+    image: crate:5.7.5
+    container_name: ufrn-crate
+    command: ["-Cdiscovery.type=single-node", "-Ccluster.name=ufrn-air"]
+    ports:
+      - "4200:4200"
+      - "5432:5432"
+    volumes:
+      - crate_data:/data
+    networks: [ufrn-net]
+    restart: unless-stopped
+
+  quantumleap:
+    image: orchestracities/quantumleap:0.8.3
+    container_name: ufrn-quantumleap
+    depends_on:
+      - crate
+    environment:
+      CRATE_HOST: crate
+      CRATE_PORT: 4200
+    ports:
+      - "8668:8668"
+    networks:
+      - ufrn-net
+    restart: unless-stopped
+
+  bootstrap:
+    build: ./bootstrap
+    container_name: ufrn-bootstrap
+    depends_on: [orion, quantumleap]
+    environment:
+      ORION_URL: http://orion:1026
+      QUANTUMLEAP_URL: http://quantumleap:8668
+    volumes:
+      - ./contexts:/contexts:ro
+    networks: [ufrn-net]
+    profiles: ["tools"]
+
+  simulator:
+    build: ./simulator
+    container_name: ufrn-simulator
+    depends_on: [orion]
+    environment:
+      ORION_URL: http://orion:1026
+      SIMULATOR_INTERVAL_SECONDS: ${SIMULATOR_INTERVAL_SECONDS:-15}
+    volumes:
+      - ./contexts:/contexts:ro
+    networks: [ufrn-net]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: ufrn-grafana
+    depends_on: [crate]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin123}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks: [ufrn-net]
+    restart: unless-stopped
+
+  ge-analysis:
+    build: ./ge-analysis
+    container_name: ufrn-ge-analysis
+    depends_on: [crate]
+    environment:
+      CRATE_HOST: crate
+      CRATE_PORT: "4200"
+    ports:
+      - "8088:8088"
+    networks: [ufrn-net]
+    restart: unless-stopped
+
+networks:
+  ufrn-net:
+    driver: bridge
+
+volumes:
+  mongo-data-44:
+  crate_data:
+  grafana_data:

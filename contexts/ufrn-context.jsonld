@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "id": "@id",
+    "type": "@type",
+    "AirQualityObserved": "https://smartdatamodels.org/dataModel.Environment/AirQualityObserved",
+    "WeatherObserved": "https://smartdatamodels.org/dataModel.Weather/WeatherObserved",
+    "Device": "https://smartdatamodels.org/dataModel.Device/Device",
+    "pm25": "https://example.org/air/pm25",
+    "pm10": "https://example.org/air/pm10",
+    "co": "https://example.org/air/co",
+    "no2": "https://example.org/air/no2",
+    "o3": "https://example.org/air/o3",
+    "temperature": "https://example.org/weather/temperature",
+    "relativeHumidity": "https://example.org/weather/relativeHumidity",
+    "windSpeed": "https://example.org/weather/windSpeed",
+    "location": {
+      "@id": "https://uri.etsi.org/ngsi-ld/location",
+      "@type": "@id"
+    },
+    "observedAt": {
+      "@id": "https://uri.etsi.org/ngsi-ld/observedAt",
+      "@type": "https://uri.etsi.org/ngsi-ld/DateTime"
+    }
+  }
+}
